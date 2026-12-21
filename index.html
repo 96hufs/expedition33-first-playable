@@ -140,7 +140,7 @@ const DIRS={L:{a:'←',v:[-1,0]},R:{a:'→',v:[1,0]},U:{a:'↑',v:[0,-1]},D:{a:'
 const KIT={
  plan:{kind:['pencil','postit'],w:['연필','포스트잇 폭풍 · 화이트보드 방패'],wc:['연필','포스트잇·화이트보드'],ic:['✏️','📝'],atk:['연필 찌르기','포스트잇 폭풍'],evo:'연필 → 포스트잇 폭풍 + 화이트보드 방패',
   sk:[['일정표 도발','연필로 일정표를 두드려 단일 공격을 유도 · 피해 -30%'],['화이트보드 방패','화이트보드를 세워 도발 · 피해 -45%']]},
- dev:{kind:['kbd','quantum'],w:['키보드','양자컴퓨터'],wc:['키보드','양자컴퓨터'],ic:['⌨️','🖥️'],atk:['키보드 난타','양자 광선'],evo:'키보드 → 양자컴퓨터',
+ dev:{kind:['kbd','quantum'],w:['키보드','양자컴퓨터'],wc:['키보드','양자컴퓨터'],ic:['⌨️','⚛️'],atk:['키보드 난타','양자 광선'],evo:'키보드 → 양자컴퓨터',
   sk:[['핫픽스 푸시','키 입력 연타 · 큰 피해 (약점 노출 시 +50%)'],['중첩 연산','양자 광선 2연타 · 큰 피해 (약점 노출 시 +50%)']]},
  art:{kind:['brush','render'],w:['붓','생성형 AI 렌더 팜'],wc:['붓','AI 렌더 팜'],ic:['🖌️','🗄️'],atk:['붓질','생성 렌더'],evo:'붓 → 생성형 AI 렌더 팜',
   sk:[['스플래시 페인트','물감 폭발 · 큰 피해 + 게이지 충전'],['렌더 팜 풀가동','서버 3대 일제 렌더 · 다단 히트 + 게이지 크게 충전']]},
@@ -469,7 +469,16 @@ const ICONS={
  phone:['.kkkkkk.','kddddddk','kdmmdmmk','kmmmmmmk','kdmmmmdk','kddmmddk','kddddddk','kdddccdk','.kkkkkk.'],
  banner:['kkkkkkkkkkkkkk','kooooooooooook','koyyyyyyyyyyok','koyyyyyyyyyyok','kooooooooooook','kkkkkkkkkkkkkk','.kk........kk.']
 };
+function drawAtom(px){ // 원자모형: 핵(양성자/중성자) + 3개 궤도 + 공전하는 전자
+  const R=6.2*px,tm=performance.now()/1000,lw=Math.max(1.5,px*.55);
+  ctx.lineWidth=lw;ctx.strokeStyle='#4de8ff';
+  for(let i=0;i<3;i++){ctx.save();ctx.rotate(i*Math.PI/3);ctx.beginPath();ctx.ellipse(0,0,R,R*.38,0,0,7);ctx.stroke();ctx.restore()}
+  ctx.shadowBlur=0;
+  for(let i=0;i<3;i++){const a=tm*(2.2+i*.4)+i*2.1;ctx.save();ctx.rotate(i*Math.PI/3);ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(Math.cos(a)*R,Math.sin(a)*R*.38,px*1.25,0,7);ctx.fill();ctx.strokeStyle='#1b1b2a';ctx.lineWidth=1;ctx.stroke();ctx.restore()}
+  const nc=[['#e5575f',-.7,-.5],['#4aa8ff',.7,-.4],['#4aa8ff',-.5,.7],['#e5575f',.6,.6],['#e5575f',0,0]];
+  nc.forEach(q=>{ctx.fillStyle=q[0];ctx.beginPath();ctx.arc(q[1]*px*1.1,q[2]*px*1.1,px*1.15,0,7);ctx.fill();ctx.strokeStyle='#1b1b2a';ctx.lineWidth=1;ctx.stroke()})}
 function drawIcon(n,x,y,px,o){o=o||{};const g=ICONS[n],h=g.length,w=g[0].length;ctx.save();ctx.translate(x,y);if(o.rot)ctx.rotate(o.rot);if(o.alpha!=null)ctx.globalAlpha=o.alpha;if(o.glow){ctx.shadowColor=o.glow;ctx.shadowBlur=10*u}
+  if(n==='quantum'){drawAtom(px);ctx.restore();return}
   const ox=-w*px/2,oy=-h*px/2,z=Math.ceil(px)+.5;for(let r=0;r<h;r++)for(let c=0;c<w;c++){const ch=g[r][c];if(ch==='.')continue;ctx.fillStyle=(o.rc&&o.rc[ch])||PAL[ch];ctx.fillRect(ox+c*px,oy+r*px,z,z)}
   if(n==='banner'){ctx.shadowBlur=0;ctx.fillStyle='#7a2c00';ctx.font='900 '+Math.round(px*4)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('AD',0,-px*.4)}
   ctx.restore()}
