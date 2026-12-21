@@ -361,9 +361,9 @@ function drawChar(c,t){
   if(st.parry>0){ctx.globalAlpha=st.parry;ctx.strokeStyle='#ffe27a';ctx.lineWidth=4*s;ctx.beginPath();ctx.arc(0,-sz*.5,sz*.6,0,7);ctx.stroke();ctx.globalAlpha=1}
   ctx.restore();
   if(c.hp>0){
-    const top=y-sz-8*s;
-    ctx.fillStyle='#0008';ctx.fillRect(x-17*s,top,34*s,5*s);ctx.fillStyle='#e5575f';ctx.fillRect(x-17*s,top,34*s*c.hp/c.max,5*s);
-    if(c.buff>0){ctx.font=Math.round(11*s)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffd36b';ctx.fillText('⬆',x+24*s,top+4*s)}
+    const top=y-sz-8*s,bt=y+17*s;
+    ctx.fillStyle='#0008';ctx.fillRect(x-17*s,bt,34*s,5*s);ctx.fillStyle='#e5575f';ctx.fillRect(x-17*s,bt,34*s*c.hp/c.max,5*s);
+    if(c.buff>0){ctx.font=Math.round(11*s)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#ffd36b';ctx.fillText('⬆',x+24*s,bt+5*s)}
     if(A.active===c.id&&!A.atk&&!S.over){ctx.fillStyle='#f2c14e';const by=Math.sin(t/160)*3*s;ctx.beginPath();ctx.moveTo(x,top-4*s+by);ctx.lineTo(x-7*s,top-16*s+by);ctx.lineTo(x+7*s,top-16*s+by);ctx.closePath();ctx.fill()}}
   ctx.font='600 '+Math.round(10*s)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='#cfd4e8';ctx.fillText(c.name,x,y+13*s)}
 
