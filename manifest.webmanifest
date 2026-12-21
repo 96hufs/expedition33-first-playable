@@ -1,6 +1,6 @@
 {
- "name": "33원정대 First Playable",
- "short_name": "33원정대",
+ "name": "직장인 원정대 First Playable",
+ "short_name": "직장인원정대",
  "start_url": "./index.html",
  "display": "fullscreen",
  "orientation": "portrait",
