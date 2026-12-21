@@ -360,6 +360,10 @@ function drawChar(c,t){
   if(st.swing>0){ctx.save();ctx.globalAlpha=Math.min(1,st.swing*1.3);ctx.strokeStyle='#fff';ctx.lineCap='round';ctx.lineWidth=7*s*st.swing+1;ctx.beginPath();ctx.arc(sz*.12,-sz*.5,sz*.78,-1.25+(1-st.swing)*1.3,-.15+(1-st.swing)*1.3);ctx.stroke();ctx.strokeStyle='#ffe27a';ctx.lineWidth=3*s;ctx.stroke();ctx.restore()}
   if(st.parry>0){ctx.globalAlpha=st.parry;ctx.strokeStyle='#ffe27a';ctx.lineWidth=4*s;ctx.beginPath();ctx.arc(0,-sz*.5,sz*.6,0,7);ctx.stroke();ctx.globalAlpha=1}
   ctx.restore();
+}
+function drawCharHud(c,t){
+  if(!SPOK)return;
+  const st=A.chars[c.id],p=charPos(c.id),sc=Math.max(3,Math.round(3.4*u)),sz=16*sc,s=sz/58,x=p.x+st.kick,y=p.y;
   if(c.hp>0){
     const top=y-sz-8*s,bt=y+17*s;
     ctx.fillStyle='#0008';ctx.fillRect(x-17*s,bt,34*s,5*s);ctx.fillStyle='#e5575f';ctx.fillRect(x-17*s,bt,34*s*c.hp/c.max,5*s);
@@ -426,6 +430,7 @@ function frame(){const t=performance.now();
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#14121a';ctx.fillRect(0,0,W,H);ctx.save();if(OPT.shake&&A.zoom>.002){ctx.translate(W*.3,H*.55);ctx.scale(1+A.zoom,1+A.zoom);ctx.translate(-W*.3,-H*.55)}if(A.shakeMag>.3){ctx.translate((Math.random()*2-1)*A.shakeMag,(Math.random()*2-1)*A.shakeMag)}drawBackground(t);
     const items=[{y:bossHome().y+A.boss.oy,f:()=>drawBoss(t)},...S.party.map(c=>({y:charPos(c.id).y,f:()=>drawChar(c,t)}))].sort((a,b)=>a.y-b.y);
     items.forEach(i=>i.f());
+    S.party.forEach(c=>drawCharHud(c,t));
     drawBadges();
     for(let i=fxs.length-1;i>=0;i--){const f=fxs[i],p=(performance.now()-f.t0)/f.dur;if(p>=1)fxs.splice(i,1);else f.draw(p)}
     drawRing(performance.now());drawParts(dt);ctx.restore();drawVig();
