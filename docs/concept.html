@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>모바일 턴제 RPG 콘셉트 v2 – 33원정대</title>
+<title>직장인 원정대 – 모바일 턴제 RPG 콘셉트</title>
 <style>
 :root{--bg:#12141c;--panel:#1c2030;--panel2:#252a3e;--tx:#e8ebf5;--mut:#9aa2c0;--gold:#f2c14e;--tap:#ff7a59;--hold:#59b8ff;--swipe:#c77dff;--ok:#5fd38d}
 *{box-sizing:border-box}
@@ -32,10 +32,65 @@ li{margin:2px 0}
 .note{font-size:13px;color:var(--mut);border-top:1px solid #2a2f45;margin-top:16px;padding-top:10px}
 .lead{background:#2a2540;border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin-top:14px}
 a{color:var(--hold)}
+.px{image-rendering:pixelated}
+.hero{width:100%;border-radius:12px;display:block}
+.shots{display:grid;gap:10px;grid-template-columns:1fr 1fr}.shots img{width:100%;border-radius:12px}
+.role{display:flex;gap:12px;align-items:flex-start}.role img.ch{width:64px;height:64px;flex:none;background:#12141c;border-radius:10px}
+.wp{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.wp img{height:40px;width:40px;object-fit:contain;background:#12141c;border-radius:8px;padding:3px;flex:none}.wp i{color:var(--mut);font-style:normal}
+.boss{text-align:center}.boss img{width:96px;height:96px;background:#12141c;border-radius:12px}
+.badge{display:inline-block;background:#2a2540;color:var(--gold);border-radius:8px;padding:1px 8px;font-size:12px;margin-left:4px}
 </style>
 </head>
 <body>
 <main>
+
+<section class="slide">
+  <span class="no">00</span>
+  <h1>직장인 원정대</h1>
+  <p class="sub">회사에서 살아남는 4직군 원정대가 팀장과 대표이사에게 맞서는 턴제 RPG (First Playable 프로토타입 기준)</p>
+  <div class="shots"><img src="img/shot_stage1.png" alt="1스테이지: 팀장전"><img src="img/shot_stage2.png" alt="2스테이지: 대표이사전"></div>
+  <p class="note">왼쪽은 1스테이지(야경 사무실, 팀장), 오른쪽은 2스테이지(대표실, 대표이사). 실제 프로토타입 화면입니다.</p>
+
+  <h3>원정대 (4직군)</h3>
+  <div class="grid c2">
+    <div class="card role"><img class="ch px" src="img/char_plan.png" alt="기획"><div><b>기획 · 민기 <span class="badge">탱커</span></b>어그로와 방어 담당. 아군 피해를 대신 막는다.</div></div>
+    <div class="card role"><img class="ch px" src="img/char_dev.png" alt="프로그래머"><div><b>프로그래머 · 도윤 <span class="badge">딜러</span></b>한 방 화력 담당. 약점 노출 시 보너스 피해.</div></div>
+    <div class="card role"><img class="ch px" src="img/char_art.png" alt="아트"><div><b>아트 · 서아 <span class="badge">광역 딜러</span></b>화려한 연출 공격과 합동기 게이지 충전.</div></div>
+    <div class="card role"><img class="ch px" src="img/char_mkt.png" alt="마케터"><div><b>마케터 · 유나 <span class="badge">서포터</span></b>버프·디버프·회복. 적 공격력을 깎고 아군을 지킨다.</div></div>
+  </div>
+  <p class="note">원본 PPT의 탱커·딜러·힐러·서포터 구성을 4직군으로 치환했습니다.</p>
+
+  <h3>스테이지별 무기 진화</h3>
+  <div class="grid c2">
+    <div class="card"><b>아트</b>
+      <div class="wp"><img src="img/weapon_brush.png" alt="붓">붓<i>1스테이지</i></div>
+      <div class="wp"><img src="img/weapon_rack.png" alt="렌더 팜">생성형 AI 렌더 팜<i>2스테이지</i></div>
+      <small style="color:var(--mut)">붓: 물감 획. 렌더 팜: 서버랙이 내려와 RENDER % 후 색 블록 난사</small></div>
+    <div class="card"><b>프로그래머</b>
+      <div class="wp"><img src="img/weapon_keyboard.png" alt="키보드">키보드<i>1스테이지</i></div>
+      <div class="wp"><img src="img/weapon_quantum.png" alt="원자모형">양자컴퓨터(원자모형)<i>2스테이지</i></div>
+      <small style="color:var(--mut)">키보드: 키캡 난타. 양자컴퓨터: 원자가 떠올라 에너지 빔 발사</small></div>
+    <div class="card"><b>기획</b>
+      <div class="wp"><img src="img/weapon_pencil.png" alt="연필">연필<i>1스테이지</i></div>
+      <div class="wp"><img src="img/weapon_postit.png" alt="포스트잇">포스트잇 폭풍<i>2스테이지</i></div>
+      <div class="wp"><img src="img/weapon_board.png" alt="화이트보드">화이트보드 방패<i>2스테이지 방어</i></div>
+      <small style="color:var(--mut)">연필: 찌르기 + 어그로. 포스트잇: 메모 폭풍. 화이트보드: 아군 피해 감소</small></div>
+    <div class="card"><b>마케터</b>
+      <div class="wp"><img src="img/weapon_mega.png" alt="확성기">확성기<i>1스테이지</i></div>
+      <div class="wp"><img src="img/weapon_phone.png" alt="SNS 폰">SNS 바이럴 폰<i>2스테이지</i></div>
+      <div class="wp"><img src="img/weapon_banner.png" alt="광고배너">광고배너 방패<i>2스테이지 방어</i></div>
+      <small style="color:var(--mut)">확성기: 음파. 폰: 하트·LIKE 바이럴. 광고배너: 아군 피해 감소</small></div>
+  </div>
+
+  <h3>스테이지와 보스</h3>
+  <div class="grid c2">
+    <div class="card boss"><img class="px" src="img/char_boss1.png" alt="팀장"><br><b>1스테이지 · 팀장</b>서류 폭탄(TAP) · 야근 선언(HOLD) · 결재 반려(SWIPE)</div>
+    <div class="card boss"><img class="px" src="img/char_boss2.png" alt="대표이사"><br><b>2스테이지 · 대표이사</b>구조조정 통보(TAP) · 전사 회의 소집(HOLD) · 예산 삭감 돌진(SWIPE). 체력이 줄면 2페이즈 분노</div>
+  </div>
+  <div class="flow"><span>1스테이지 팀장전</span><i>→</i><span>장비 진화 (HP 50% 회복, MP +3)</span><i>→</i><span>2스테이지 대표이사전</span></div>
+  <div class="lead">프로토타입은 2개 스테이지만 구현합니다. 아래 01~03은 원본 PPT의 기본 콘셉트(진행 구조·전투·BM)이며, 파티 구성과 배경은 위 직장인 원정대 기준으로 대체됩니다.</div>
+  <p class="note">그래픽: 캐릭터·보스는 <a href="https://kenney.nl">Kenney</a> 「Tiny Dungeon」(CC0)을 확대한 것이고, 무기 아이콘과 배경은 직접 코드로 그린 픽셀 그래픽입니다. 저작권 문제가 있는 외부 이미지는 사용하지 않았습니다.</p>
+</section>
 
 <section class="slide">
   <span class="no">01</span>
@@ -47,7 +102,7 @@ a{color:var(--hold)}
   <div class="flow"><span>거점</span><i>→</i><span>지역 탐험</span><i>→</i><span>전투·이벤트</span><i>→</i><span>지역 보스</span><i>→</i><span>거점 복귀</span></div>
 
   <h3>파티</h3>
-  <p style="margin:2px 0">탱커 · 딜러 · 힐러 · 서포터(버프·디버프) 고정 파티에 추가 캐릭터를 더한다</p>
+  <p style="margin:2px 0">탱커 · 딜러 · 힐러 · 서포터(버프·디버프) 고정 파티에 추가 캐릭터를 더한다 (직장인 원정대에서는 기획·프로그래머·아트·마케터)</p>
   <p style="margin:6px 0;color:var(--mut)">전투 화면(턴제, 스킬 사용), 3D → 2D로 개발 공수 축소</p>
 
   <h3>핵심 재미</h3>
