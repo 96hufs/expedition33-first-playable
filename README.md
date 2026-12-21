@@ -8,4 +8,5 @@
 
 ## 기획 문서
 
-- [모바일 턴제 RPG 콘셉트 v2 (PPTX)](docs/mobile-turnbased-rpg-concept-v2.pptx): 핵심 재미, 전투 시스템, 성장·스토리·BM·운영 개요
+- [콘셉트 문서 웹 보기](https://96hufs.github.io/expedition33-first-playable/docs/concept.html): 브라우저·모바일에서 바로 읽기 (Pages 활성화 필요)
+- [모바일 턴제 RPG 콘셉트 v2 (PPTX)](docs/mobile-turnbased-rpg-concept-v2.pptx): 원본 파일 다운로드
