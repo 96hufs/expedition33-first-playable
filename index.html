@@ -457,7 +457,7 @@ async function allyPhase(){
 
 /* ---------- 실시간 방어 ---------- */
 let D=null;
-function win(){const e=$('#easy').checked?1.5:1;const p2=S.boss.phase===2;return{p:(p2?.085:.1)*e,g:(p2?.19:.22)*e,dur:p2?.9:1.1}}
+function win(){const e=$('#easy').checked?1.5:1;const p2=S.boss.phase===2;return{p:(p2?.105:.125)*e,g:(p2?.24:.28)*e,dur:p2?.9:1.1}}
 function judge(dt){const w=win(),a=Math.abs(dt);return a<=w.p?'perfect':a<=w.g?'good':'miss'}
 function finishDef(r){if(!D||D.done)return;D.done=true;D.res(r)}
 function inDown(x,y){if(!D||D.done)return;D.sx=x;D.sy=y;D.down=true;
