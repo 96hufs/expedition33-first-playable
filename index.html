@@ -334,11 +334,11 @@ function drawBoss(t){
   if(k&&k.hit.type==='SWIPE'){const p=(t-k.start)/(k.arrive-k.start);if(p>k.wind){ctx.save();ctx.strokeStyle=TYPES.SWIPE.col;ctx.lineWidth=3*u;ctx.globalAlpha=.5;for(let i=0;i<4;i++){const y=hm.y+P.oy-sz*.2-i*sz*.2;ctx.beginPath();ctx.moveTo(hm.x+P.ox+sz*.4,y);ctx.lineTo(hm.x+P.ox+sz*.8+i*10*u,y);ctx.stroke()}ctx.restore()}}}
 
 function drawHeld(c,sz,bob,t){
-  const sg=S.stage-1,px=sz/16*.62,fl=Math.sin(t/300+c.id)*sz*.025;
+  const sg=S.stage-1,px=sz/16*.95,fl=Math.sin(t/300+c.id)*sz*.025;
   const spec={plan:[['pencil',-.5,0],['postit',.3,0]],dev:[['keyboard',-.2,0],['quantum',0,1]],art:[['brush',-.3,0],['rack',0,1]],mkt:[['mega',-.15,0],['phone',.2,0]]}[c.k][sg];
-  let x=sz*.46,y=-sz*.34+bob;
-  if(spec[2]){x=-sz*.46;y=-sz*.7+fl;}
-  drawIcon(spec[0],x,y,spec[0]==='keyboard'?px*.8:spec[0]==='rack'?px*.8:spec[0]==='quantum'?px*.8:px,{rot:spec[1],glow:spec[2]?(spec[0]==='quantum'?'#4de8ff':'#5fd38d'):null})}
+  let x=sz*.62,y=-sz*.36+bob;
+  if(spec[2]){x=-sz*.58;y=-sz*.74+fl;}
+  drawIcon(spec[0],x,y,spec[0]==='keyboard'?px*.75:spec[0]==='rack'?px*.7:spec[0]==='quantum'?px*.85:spec[0]==='postit'?px*.8:spec[0]==='phone'?px*.85:px,{rot:spec[1],glow:spec[2]?(spec[0]==='quantum'?'#4de8ff':'#5fd38d'):null})}
 function drawChar(c,t){
   if(!SPOK)return;
   const st=A.chars[c.id],p=charPos(c.id),sc=Math.max(3,Math.round(3.4*u)),sz=16*sc,s=sz/58,x=p.x+st.kick,y=p.y;
